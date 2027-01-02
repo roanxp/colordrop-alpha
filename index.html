@@ -1688,7 +1688,7 @@ const PLACE = {
         runs = log.filter((r) => r.mode !== 'intro'),
         yes = (v) => (v ? 'on' : 'off');
       return [
-        'Colordrop alpha 29',
+        'Colordrop alpha 30',
         ...(intro.length ? intro : ['Intro: not played']),
         `Settings: sound ${S.vol}, music ${S.music}, color names ${yes(S.names)}${touch ? `, vibration ${yes(S.buzz)}` : ''}`,
         ...runs.flatMap((r, i) => ['', `${i + 1}. ${MODE[r.mode]}: ${status(r)}`, ...(i >= runs.length - DETAIL ? rows(r) : [])]),
@@ -3669,8 +3669,8 @@ function draw() {
   drawHint();
   HOLE.forEach((h, i) => drawLabel(i));
   if (shown || gate) HOLE.map(spot).forEach((h, i) => drawHole(g, h.x, h.y, faceOf(i), open[i] * (1 + glow[i] * 0.05), glow[i], t + i * 3));
+  if ((shown || gate) && !slide) HOLE.forEach((h, i) => drawSteam(g, h.x, h.y, faceOf(i), Math.min(1, open[i]), glow[i], t + i * 3)); // the light rises behind him, never over him
   drawHero(g, t);
-  if ((shown || gate) && !slide) HOLE.forEach((h, i) => drawSteam(g, h.x, h.y, faceOf(i), Math.min(1, open[i]), glow[i], t + i * 3));
   g.strokeStyle = INK;
   g.lineWidth = 3.4;
   for (const d of drops) {
